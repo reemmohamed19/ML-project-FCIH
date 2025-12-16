@@ -135,7 +135,7 @@ def split_and_save(X, y, class_names, out_dir="preprocessed", test_size=0.2, val
     return (X_train, y_train), (X_val, y_val), (X_test, y_test)
 
 def encode_labels(y_train, y_val, y_test):
-    numeric_label = LabelEncoder()#byhawel el tasmeya l rakam
+    numeric_label = LabelEncoder()
     y_all = np.concatenate([y_train, y_val, y_test])
     numeric_label.fit(y_all) 
     y_train_enc = numeric_label.transform(y_train)
@@ -160,9 +160,8 @@ if __name__ == "__main__":
         
         img_size=IMG_SIZE,
         color=True,
-        # *استخلاص ميزات HOG* هو الأفضل لـ Logistic Regression و k-means
         use_hog=True, 
-        max_per_class= None ,   #msh hnhaded sewar mo3ayana yakhodha mn kol class
+        max_per_class= None ,   
         verbose=True
     )
 
